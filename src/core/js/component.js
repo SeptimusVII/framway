@@ -27,7 +27,7 @@ class Component{
 		if (typeof fw !== 'undefined') {
 			let component = this.prototype;
 			window.addEventListener("load", function(e) {
-				console.groupCollapsed('COMPONENT '+name+' DEBUG DISPLAY');
+				console.groupCollapsed('COMPONENT '+component.constructor.name+' DEBUG DISPLAY');
 				console.group('Methods');
 				console.log('Owned :',Object.getOwnPropertyNames(component));
 				console.log('Inherited :',Object.getOwnPropertyNames(Object.getPrototypeOf(component)));
