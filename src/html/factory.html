@@ -1,0 +1,73 @@
+ <h3>Component factory</h3>
+ <div id="factory">
+     <div id="f_playground"></div>
+     <div id="f_constructor"></div>
+ </div>
+ 
+ <script>
+
+     window.addEventListener("load", function(e) {
+         if (1==1) {
+             let f_select = utils.htmlToNode(`<select id="f_select"> </select>`);
+             let f_playground = document.querySelector('#f_playground');
+             for(var c of fw.components){
+                 f_select.append(utils.htmlToNode(`<option value="${c}">${c}</option>`));
+             }
+             document.querySelector('#factory').prepend(f_select);
+             f_select.addEventListener('change',()=>{
+                 f_playground.innerHTML = '';
+                 f_playground.append(fw[utils.strToPascalCase(f_select.value)].prototype.getTemplate());
+             });
+             // document.querySelector('.constructor').querySelectorAll('input,select').forEach((el)=>{
+             //     el.addEventListener('change',(e)=>{
+             //         if (el.getAttribute('cssvarname'))
+             //             // f_playground.querySelector('.f_component').component.el.style.setProperty(el.getAttribute('varname'), el.value);
+             //             f_playground.querySelector('.f_component').component.syncCssValue(el.getAttribute('cssvarname'),el.getAttribute('objectvarname'),parseInt(el.value));
+             //     })
+             // })
+             
+             f_select.value = 'counter';
+             f_select.trigger('change');
+
+             // setTimeout(function(){
+                 // document.querySelector('#factory').prepend(utils.htmlToNode(' <button data-auto-open="true" data-id="modalTestTriggerAppendToDom" class="modal__trigger" data-content="test content" data-title="test title" data-addRefreshButton="true" data-debug="true" data-gallery="testGallery">Open modalTest1</button> '))
+             // },1000)
+         }
+         // new fw.Modal({
+         //     // url: "/test.html",
+         //     // url: "/placeholder.d18ff965.gif",
+         //     title: "coucou",
+         //     classes: 'testclass',
+         //     debug: true,
+         //     autoOpen : true,
+         //     addRefreshButton: true,
+         //     contentGetSelector: '.getSelector',
+         //     contentRemoveSelector: '.removeSelector,.removeSelectorToo',
+         //     isolateHTML: true,
+         //     actions: {
+         //         'testAction' : {
+         //             label   : 'buttonLabel',
+         //             classes : 'buttonClasses testClass',
+         //             action  :  ()=>{console.log('buttonAction');},
+         //             url     : 'urlButton'
+         //         },
+         //         'testAction2' : {
+         //             label   : 'buttonLabel 2',
+         //             classes : "buttonClasses btn-bg-red",
+         //             action  :  ()=>{console.log('buttonAction');},
+         //             // url     : 'urlButton'
+         //         }
+         //     }
+         // })
+     });
+ </script>
+<!--  <div class="constructor m-top-x4 grid cols-autofill hidden">
+     <div>
+         <label for="">--items-per-row</label>
+         <input type="number" cssvarname="--items-per-row" objectvarname="itemsPerRow" min=1 value="3">
+     </div>
+     <div>
+         <label for="">--transition-step</label>
+         <input type="number" cssvarname="--transition-step" objectvarname="transitionStep" min=1 value="1">
+     </div>
+ </div> -->
