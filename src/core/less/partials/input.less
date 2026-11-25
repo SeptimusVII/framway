@@ -32,7 +32,7 @@
 	--input-border-radius : @input-border-radius; 
 	--input-p-x           : @input-p-x;
 	--input-p-y           : @input-p-y;
-	--input-margin           : @input-margin;
+	--input-margin        : @input-margin;
 	--input-font-size     : @input-font-size;
 	--input-line-height   : @input-line-height;
 }
@@ -249,7 +249,7 @@ input.nofill{opacity: 0; padding: 0 !important; margin: 0 !important; width: 0 !
 // block wrapper>input+button(s)
 .input-group{
 	position: relative;
-	margin-bottom: 1em;
+	margin-bottom: var(--input-margin);
 	&:not(.d-grid){display: flex;}
 
 	.form-group>&{
@@ -257,10 +257,11 @@ input.nofill{opacity: 0; padding: 0 !important; margin: 0 !important; width: 0 !
 	}
 
 	.input{
+		--input-margin: 0;
 		border-top-right-radius: 0; 
 		border-bottom-right-radius: 0; 
 		border-right: 0; 
-		margin: 0;
+		// margin: 0;
 		+.btn{
 			border-top-left-radius: 0; 
 			border-bottom-left-radius: 0; 
