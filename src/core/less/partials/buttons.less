@@ -212,6 +212,26 @@ button when (@button-as-btn = true){
 	--btn-background:   transparent;
 	--btn-border-color: transparent;
 }
+.btn-bg-theme{
+  --btn-background: var(--theme);
+  --btn-border-color: var(--theme);
+  --btn-font-color: var(--theme-font);
+  &:hover,&:focus,&:active,&.active{
+    --btn-background: Hsl(from var(--theme) h s calc(l + 15));
+    --btn-border-color: Hsl(from var(--theme) h s calc(l + 15));;
+    --btn-font-color: var(--theme-font);
+  }
+}
+.btn-bd-theme{
+  --btn-background: transparent;
+  --btn-border-color: var(--theme);
+  --btn-font-color: var(--theme);
+  &:hover,&:focus,&:active,&.active{
+    --btn-background: Hsl(from var(--theme) h s calc(l + 15));
+    --btn-border-color: Hsl(from var(--theme) h s calc(l + 15));;
+    --btn-font-color: var(--theme-font);
+  }
+}
 
 .btn-group{ display: flex;
 	.btn{

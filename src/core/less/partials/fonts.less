@@ -23,6 +23,7 @@
 .ft-asc{font-variant: all-small-caps;}
 
 .ft-inherit{color: inherit; font-style: inherit; text-decoration: inherit; text-transform: inherit; font-weight: inherit;}
+.ft-theme{color: var(--theme);}
 
 each(range(0,10),.(@i1){
 	.ft-@{i1}-em{font-size: @i1 * 1em;   line-height: clamp(1.2em,(#body[line-height]*1em),100px); }
