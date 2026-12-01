@@ -36,11 +36,26 @@ class Framway {
 				})
 			}
 		}
+
+		framway.convertCssClassesToCustomProperties();
 	}
 }
 
 Framway.prototype.utils = global.utils = require('./utils.js');
 Framway.prototype.Component = require('./component.js');
+
+/**
+ * convert specific css classes on dom elements to related custom properties 
+ * css class pattern: cssvar--[propertyName]--[propertyValue]
+ */
+Framway.prototype.convertCssClassesToCustomProperties = function(){
+  document.querySelectorAll('[class*=cssvar--]').forEach((el)=>{
+    for(var m of el.classList.value.match(/cssvar\S+/gm)){
+      let prop = m.replace('cssvar--','').split('--');
+      el.style.setProperty('--'+prop[0], prop[1]);
+    }
+  })
+}
 
 if(navigator.userAgent.indexOf('AppleWebKit') != -1)
   document.querySelector('html').classList.add('webkit');
