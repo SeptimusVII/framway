@@ -129,6 +129,7 @@ each(#alias(),{
 // UI MISC ELEMENTS
 :root{
 	--ui-btn-size: 20px;
+	--ui-btn-borderwidth: 2px;
 }
 .ui-btn(@style:{}){
 	cursor: pointer;
@@ -150,7 +151,7 @@ each(#alias(),{
 		&:before,&:after{
 			content:""; 
 			width: 100%; 
-			height: 2px;  
+			height: var(--ui-btn-borderwidth);  
 			background: currentColor;
 			position: absolute;
 			inset: 0;
@@ -183,6 +184,39 @@ each(#alias(),{
 		align-items: center;
 	}
 	@style();
+}
+
+.ui-search(){
+	aspect-ratio: 1;
+  width: var(--ui-btn-size);
+  position: relative;
+  &:before{
+  	content:"";
+  	display: block;
+  	width: 80%;
+  	aspect-ratio: 1;
+  	border: var(--ui-btn-borderwidth) solid currentColor;
+  	border-radius: 50%;
+  	position: absolute;
+  	top: 0;
+  	right: 0%;
+  }
+  &:after{
+  	content:"";
+  	display: block;
+  	background: currentColor;
+  	width: 50%;
+  	height: var(--ui-btn-borderwidth);
+		transform-origin: top left;
+  	rotate: -45deg;
+  	translate: 0 50%;
+  	position: absolute;
+  	bottom: 0;
+  	left: 0;
+  }
+}
+.ui-search{
+	.ui-search();
 }
 
 // DIALOGS
