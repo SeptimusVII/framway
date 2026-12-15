@@ -6,10 +6,10 @@ let bundler = new Parcel({
   mode: 'production',
   needsStableName: true,
   targets: {
-    'default': {
-      'sourceMap': false,
-      'publicUrl': '.',
-      'distDir': './dev',
+    "default": {
+      "sourceMap": false,
+      "publicUrl": ".",
+      "distDir": "./dev"
     },
   },
   additionalReporters:[
@@ -18,10 +18,10 @@ let bundler = new Parcel({
       resolveFrom: 'scripts/reporter.mjs'
     }
   ],
-  serveOptions: {
-    port: 1234,
-    distDir: './dev',
-  },
+  // serveOptions: {
+  //   port: 1234,
+  //   distDir: './dev',
+  // },
   hmrOptions: {
     port: 1234
   },
