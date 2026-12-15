@@ -1,34 +1,33 @@
 module.exports = {
     "themes": [
-        "testTheme",
-        // "testTheme2"
+        // "themeName",
     ],
     "components": [
-        // "accordionFW",
+        "accordion",
         "block-std",
-        // "block-card",
+        "block-card",
         // "block-editable",
         // "btn-load",
-        // "countUpFW",
+        "counter",
         // "datepicker",
         // "fileUploader",
         // "filters",
-        // "goto",
-        // "headerFW",
-        // "heroFW",
-        // "input-number",
+        "goto",
+        "header",
+        "hero",
+        "input-number",
         // "input-range",
         // "ipsum",
-        // "modalFW",
+        "modal",
+        "sidepanel",
         // "pricecard",
-        // "select2FW",
-        // "sidepanel",
-        // "sliderFW",
+        "select",
+        "slider",
         // "splitForm",
         "table-list",
         "tabs",
         // "text-editor",
         // "wizard"
     ],
-    "debug": true
+    "debug": false
 }
