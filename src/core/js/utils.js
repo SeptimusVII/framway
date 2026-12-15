@@ -720,15 +720,62 @@ var Utils = function Utils(){
       fw.log('checkForm');
     if (el.nodeName == 'FORM')
       el.reportValidity()
-    var $el = $(el);
-    var inputs = $el.find('input,textarea,select').filter(function(i){return this.name != "" && this.getAttribute('disabled') == null && !$(this).hasClass('fileUploader__input');});
-    var specials = {};
-    var $errors = $el.find('.error-container').length ? $el.find('.error-container') : false;
-    // var $errors = $el.find('.error-container').length ? $el.find('.error-container') : $('<div class="error-container"></div>').appendTo($el);
-    var results = {
+    let inputs = Array.from(el.querySelectorAll('input,textarea,select')).filter((i)=>{
+      return (i.name != "" && i.getAttribute('disabled') == null)
+    })
+    let errors =  el.querySelector('.error-container')  ?? false;
+    let results = {
       valid: true,
       inputs: {}
     }
+
+    for(let input of inputs){
+      if (input.getAttribute('name') === undefined)
+        continue;
+      let valid = true;
+      if(input.value == '' && input.getAttribute('required') !== null)
+        valid = false;
+      let inputRow = {
+        'name'     : input.getAttribute('name').replace('[]', ''),
+        'id'       : input.getAttribute('id'),
+        'type'     : input.nodeName !== 'INPUT' ? input.nodeName.toLowerCase() : input.getAttribute('type'),
+        'required' : input.getAttribute('required') !== null ? true : false,
+        'value'    : input.value,
+        'valid'    : input.validity.valid,
+      };
+
+      if (inputRow.type=="checkbox") {
+        if (el.querySelectorAll('input[name="'+input.getAttribute('name')+'"]').length > 1) { // multiple checkbox, should return array of values
+            inputRow.value = [];
+            el.querySelectorAll('input[name="'+input.getAttribute('name')+'"]').forEach((i)=>{
+                if (i.checked)
+                    inputRow.value.push(i.getAttribute('value') ?? i);
+            });
+            if (inputRow.required === true && !inputRow.value.length)
+                inputRow.valid = false;
+        } else { // unique checkbox, should return 1 or 0
+            inputRow.value = (input.checked) ? 1 : 0;
+            if (inputRow.required === true && inputRow.value == 0)
+                inputRow.valid = false;
+        }
+        console.table(inputRow);
+      }
+      
+      // FORM VALIDATION
+      if(input.required){  // regular required input
+        if(inputRow.valid === false){
+          // console.log(input, inputRow);
+          results.valid = false;
+        }
+      }
+      results.inputs[inputRow.name] = inputRow;
+    }
+
+
+    console.log( results.valid, results.inputs);
+    return false;
+
+    // =======================================================================================================================================
 
     $.each(inputs, function(index, input){
         if (input.getAttribute('name') === undefined)
@@ -757,9 +804,9 @@ var Utils = function Utils(){
         // multiple checkboxes all need the required attribute to be effectively tested
         if (inputRow.type == 'checkbox') {
             inputRow.valid = true;
-            if ($el.find('input').filter('[name="'+input.getAttribute('name')+'"]').length > 1) { // multiple checkbox, should return array of values
+            if (el.find('input').filter('[name="'+input.getAttribute('name')+'"]').length > 1) { // multiple checkbox, should return array of values
                 inputRow.value = [];
-                $el.find('input').filter('[name="'+input.getAttribute('name')+'"]').each(function(){
+                el.find('input').filter('[name="'+input.getAttribute('name')+'"]').each(function(){
                     if ($(this).isChecked())
                         inputRow.value.push(this.value);
                 });
@@ -776,7 +823,7 @@ var Utils = function Utils(){
         if (inputRow.type == 'radio') {
             inputRow.valid = true;
             inputRow.value = false;
-            $el.find('input').filter('[name="'+input.getAttribute('name')+'"]').each(function(){
+            el.find('input').filter('[name="'+input.getAttribute('name')+'"]').each(function(){
                 if ($(this).isChecked())
                     inputRow.value = (this.value);
             });
@@ -877,19 +924,19 @@ var Utils = function Utils(){
    * [renderError description]
    * @param  {[type]}  name    [error name]
    * @param  {Boolean} msg     [error message]
-   * @param  {Boolean} $el     [errors container]
+   * @param  {Boolean} el     [errors container]
    * @param  {Boolean} success [error status]
    */
-  utils.renderError = function(name,msg=false,$el=false,success=false){
+  utils.renderError = function(name,msg=false,el=false,success=false){
     if (fw.debug) {
       console.log('renderError');
       console.log('name :',name);
       console.log('msg    :',msg);
-      console.log('$el    :',$el!==false);
+      console.log('el    :',el!==false);
       console.log('success  :',success);
     }
     // no error container defined, so we use the notif system
-    if ($el === false){
+    if (el === false){
       if(msg !== false){
         if (success===true){
           notif_fade.success(msg);
@@ -900,12 +947,12 @@ var Utils = function Utils(){
           return false;
     }
     // there is an error container, so we proceed 
-    $el = $($el);
-    $el.find('blockquote.'+name).fadeOut().remove();
+    el = $(el);
+    el.find('blockquote.'+name).fadeOut().remove();
     if (msg!==false) {
-      $el.append('<blockquote class="'+name+'"><p>'+msg+'</p></blockquote>');
-      $el.find('blockquote.'+name).hide().fadeIn();
-      $el.get(0).scrollIntoView({behavior: "smooth",block:"center",inline:"nearest"}); // need testing in modalFW
+      el.append('<blockquote class="'+name+'"><p>'+msg+'</p></blockquote>');
+      el.find('blockquote.'+name).hide().fadeIn();
+      el.get(0).scrollIntoView({behavior: "smooth",block:"center",inline:"nearest"}); // need testing in modalFW
     }
   }
 
