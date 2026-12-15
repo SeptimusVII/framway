@@ -6,7 +6,7 @@
     "start": "parcel --dist-dir ./dev --reporter ./scripts/reporter.mjs --no-source-maps -p 1234",
     "clear": "del /q \"./build/\" && del /q \"./dev/\" && del /q \"./dist/\" && del /q \"./.parcel-cache/\"",
     "build": "node scripts/build.mjs",
-    "_watch": "node scripts/watch.mjs",
+    "watch": "node scripts/watch.mjs",
     "framway": "node scripts/framway.js",
     "component": "node scripts/component.js",
     "theme": "node scripts/theme.js"
