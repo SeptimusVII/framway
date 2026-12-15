@@ -11,7 +11,17 @@
 <body>
     <div class="container">
         <div class="tabs">
-            <include src="src/html/nav.html"></include>
+            <!-- <include src="src/html/nav.html"></include> -->
+            <div class="tabs__nav">
+                <button class="">Page sampler</button>
+                <button class="">Factory</button>
+                <button class="">Inputs</button>
+                <button class="">Tables</button>
+                <button class="">Buttons</button>
+                <button class="">Backgrounds</button>
+                <button class="">Images</button>
+                <button class="active">Test checkForm</button>
+            </div>
             <div class="tabs__content">
                 <div class="tab p-y">
                     <include src="src/html/sampler.html"></include>
@@ -33,6 +43,9 @@
                 </div>
                 <div class="tab">
                     <include src="src/html/images.html"></include>
+                </div>
+                <div class="tab">
+                    <include src="src/html/testcheckform.html"></include>
                 </div>
             </div>
         </div>
