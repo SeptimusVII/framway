@@ -193,12 +193,12 @@ var constructPipeline = function(){
 	let strPip_less_themes     = "/* Themes styles override */\n";
 
 	// components
-	for(var name of config['components']){
+	for(var name of configCleaned['components']){
 		strPip_js += 'require(\'./../../components/'+name+'/'+name+'.js\')();\n';
 		strPip_less_components += '@import \'./../../components/'+name+'/'+name+'.less\';\n';
 	}
 	// themes
-	for(var name of config['themes']){
+	for(var name of configCleaned['themes']){
 		strPip_js += 'require(\'./../../themes/'+name+'/'+name+'.js\');\n';
 		strPip_less_config += '@import \'./../../themes/'+name+'/config\';\n';
 		strPip_less_themes += '@import \'./../../themes/'+name+'/'+name+'\';\n';
