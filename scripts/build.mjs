@@ -9,7 +9,8 @@ let bundler = new Parcel({
     "default": {
       "sourceMap": false,
       "publicUrl": ".",
-      "distDir": "./build"
+      "distDir": "./build",
+      "optimize": false
     },
   },
   additionalReporters:[
