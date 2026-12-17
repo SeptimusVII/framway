@@ -1,11 +1,11 @@
 :root{
+	--heading-font-size: var(--body-font-size);
 	each(#heading(),{
 		& when(isdefined(#heading[$@key]) = true) {--heading-@{key}: @value; }
 	});
-
-	--h1-font-size: calc((var(--body-font-size) * 2)  + (0.25em * (6 - 1)));
+	--h1-font-size: calc((var(--heading-font-size) * 2)  + (0.25em * (6 - 1)));
 	each(range(2,6),{
-		--h@{value}-font-size: calc(var(--body-font-size)  + (0.25em * (6 - @value)));
+		--h@{value}-font-size: calc(var(--heading-font-size)  + (0.25em * (6 - @value)));
 	})
 }
 
