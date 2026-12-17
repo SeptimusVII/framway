@@ -76,6 +76,12 @@ p{.pbreak();}
 .txt-limit(){
 	max-width: #body[line-height]*60ch; 
 }
+.txt-limit{
+	&:is(p),
+	p{
+		.txt-limit();
+	}
+}
 
 .lead{
   .txt-limit();
