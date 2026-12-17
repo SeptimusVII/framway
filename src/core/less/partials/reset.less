@@ -12,7 +12,7 @@
 html{
 	overflow-x: clip; 
 	font-size: var(--body-font-size); 
-	each(#breakpoint(),{
+	each(#breakpoint(),{ // DOESN'T WORK
 		@lookup: 'font-size-@{key}';
 		& when (isdefined(#body[$@lookup])){
 			.media-max(@key,{--body-font-size: #body[$@lookup];})
