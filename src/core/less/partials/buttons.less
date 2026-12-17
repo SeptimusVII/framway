@@ -77,6 +77,7 @@
 	&:focus{ outline: none; box-shadow: none;}
 	&:hover,&:focus,&:active,&.active{
 		text-decoration: none;
+		color: var(--btn-font-color);
 		--btn-background:   oklab(from var(--btn-base) calc(l + var(--btn-hover-lightmod,if(lightness(@btn-background) > 60%, 0.15, -0.15))) a b);
 		&:where([class*=btn-bd-]){
 			--btn-background:   var(--btn-base);
